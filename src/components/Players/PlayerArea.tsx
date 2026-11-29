@@ -30,53 +30,59 @@ const PlayerArea = ({active, me, isComputerTurn, instruction, winner, color, sel
     }
 
     return (
-        <div className="flex flex-row relative pt-3">
-            <div className="absolute -left-55 top-1/5">
-                <p className="text-2xl font-semibold wrap-word w-50" style={{color: color}}>
+          <div className="relative flex flex-col h-[33dvh] overflow-hidden pt-1 lg:h-auto lg:overflow-visible lg:flex-row lg:pt-5">
+            {/* Mobile: compact one-line header. lg+: absolute side label as before. */}
+            <div className="flex shrink-0 items-baseline justify-center gap-2 px-2 text-center lg:absolute lg:block lg:px-0 lg:text-left lg:-left-55 lg:top-1/5">
+                <p className="flex justify-center text-base font-semibold wrap-word lg:text-2xl lg:w-50" style={{color: color}}>
                     {active.name}{isComputerTurn && "'s Turn (thinking...)"}
                 </p>
-                {!isComputerTurn && <p className="text-sm w-50 wrap-word">{instruction}</p>}
+                {!isComputerTurn && <p className="text-xs lg:text-sm wrap-word lg:w-50">{instruction}</p>}
             </div>
-            <div>
-                <div className="flex flex-wrap items-start justify-center gap-8 pb-3">
-                    {me.discardPiles.map((pile, i) => (
-                        <div key={i}>
-                            <DiscardPile 
-                                active={active}
-                                pile={pile}
-                                isComputerTurn={isComputerTurn}
-                                winner={winner}
-                                pileNumber={i}
-                                selected={selected}
-                                isSelected={isSelected}
-                                color={color} 
-                                setSelected={setSelected}
-                                onDiscard={onDiscard}
-                                toggleSelect={toggleSelect}
-                            />
-                        </div>
-                    ))}
+            <div className="flex w-full flex-1 min-h-0 flex-col lg:block lg:flex-none">
+                {/* Discard piles + stock */}
+                <div className="flex flex-1 min-h-0 gap-10 flex-row items-center justify-between gap-2 lg:block lg:flex-none">
+                    <div className="flex flex-1 min-w-0 flex-row items-start justify-center gap-1 [zoom:0.75] lg:[zoom:1] lg:pb-3 lg:flex lg:flex-wrap lg:items-start lg:justify-center lg:gap-8">
+                        {me.discardPiles.map((pile, i) => (
+                            <div key={i}>
+                                <DiscardPile 
+                                    active={active}
+                                    pile={pile}
+                                    isComputerTurn={isComputerTurn}
+                                    winner={winner}
+                                    pileNumber={i}
+                                    selected={selected}
+                                    isSelected={isSelected}
+                                    color={color} 
+                                    setSelected={setSelected}
+                                    onDiscard={onDiscard}
+                                    toggleSelect={toggleSelect}
+                                />
+                            </div>
+                        ))}
+                    </div>
+                    <div className="flex shrink-0 flex-col items-center [zoom:0.55] lg:[zoom:1] lg:block lg:flex-none lg:absolute lg:-right-40 lg:top-1/3 lg:scale-150">
+                        <Deck
+                            name="Stock"
+                            deck={me.stockPile}
+                            draggable={!isComputerTurn && !winner}
+                            faceUp={true}
+                            selected={isSelected({from: "stock"})}
+                            onClick={() => toggleSelect({from: "stock"})}
+                            color={color}
+                        />
+                        <p className="text-xs lg:text-base">Stock Pile</p>
+                    </div>
                 </div>
-                <div className="absolute -right-40 top-1/3 scale-150">
-                    <Deck
-                        name="Stock"
-                        deck={me.stockPile}
-                        draggable={!isComputerTurn && !winner}
+                {/* Hand */}
+                <div className="shrink-0 [zoom:0.6] lg:[zoom:1]">
+                    <Hand
                         faceUp={true}
-                        selected={isSelected({from: "stock"})}
-                        onClick={() => toggleSelect({from: "stock"})}
-                        color={color}
+                        cards={me.hand}
+                        selectedId={selected?.from === "hand" ? selected.cardId : null}
+                        onSelect={(card) => toggleSelect({from: "hand", cardId: card.id})}
+                        dragDisabled={isComputerTurn || !!winner}
                     />
-                    <p>Stock Pile</p>
                 </div>
-                <Hand
-                    faceUp={true}
-                    cards={me.hand}
-                    selectedId={selected?.from === "hand" ? selected.cardId : null}
-                
-                    onSelect={(card) => toggleSelect({from: "hand", cardId: card.id})}
-                    dragDisabled={isComputerTurn || !!winner}
-                />
             </div>
         </div>
     )

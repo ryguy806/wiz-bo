@@ -120,7 +120,7 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onNewGame}: GameBoardProps
             onDragCancel={handleDragCancel}
         >
         {/* Fixed to the viewport so nothing ever scrolls */}
-        <div className="relative grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-2 overflow-hidden p-2 text-white">
+        <div className="relative grid h-dvh grid-rows-[auto_minmax(0,1fr)_33dvh] lg:grid-rows-[auto_minmax(0,1fr)_auto] gap-2 overflow-hidden p-2 text-white">
             <header className="absolute top-3 right-3 z-10">
                 <Menu onNewGame={onNewGame}/>
             </header>
@@ -138,7 +138,7 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onNewGame}: GameBoardProps
                         <Deck name="Draw Pile" deck={drawPile} faceUp={false} />
                         <span className="text-xs text-white/70">Draw Pile</span>
                     </div>
-                    <div className="flex flex-wrap items-start justify-center gap-12">
+                    {/* <div className="flex flex-wrap items-start justify-center gap-12">
                         {buildingPiles.map((pile, i) => (
                             <BuildingPiles
                                 key={i}
@@ -150,13 +150,13 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onNewGame}: GameBoardProps
                                 color={color}
                             />
                         ))}
-                    </div>
+                    </div> */}
                 </section>
 
                 
             </div>
 
-            <section className={`flex flex-col items-center gap-1 rounded-lg bg-black/30 p-1 ${!isComputerTurn ? "ring-4 ring-[color:var(--player-color)]" : ""}`} style={{"--player-color": color} as React.CSSProperties}>
+            <section className={`flex flex-col w-full h-full min-h-0 overflow-hidden lg:h-auto lg:overflow-visible lg:scale-100 lg:mb-0 items-center gap-1 rounded-lg bg-black/30 p-1 ${!isComputerTurn ? "ring-4 ring-[color:var(--player-color)]" : ""}`} style={{"--player-color": color} as React.CSSProperties}>
                 <PlayerArea 
                     active={active} 
                     me={me}

@@ -12,7 +12,14 @@ type HandProps = {
 
 const Hand = ({faceUp, cards, selectedId = null, onSelect, dragDisabled = false, playerColor="#000"}: HandProps) => {
   return (
-    <div className="flex flex-row flex-wrap justify-center gap-2">
+    <div 
+        className="
+            flex flex-row flex-nowrap justify-center
+            [&>*:not(:first-child)]:-ml-10
+            lg:flex-wrap lg:gap-2
+            lg:[&>*:not(:first-child)]:ml-0
+        "
+>
         {
             cards.map((card) => (
                 <DraggableCard key={card.id} card={card} faceUp={faceUp} selected={card.id === selectedId} onClick={onSelect ? () => onSelect(card)  : undefined} disabled={dragDisabled} playerColor={playerColor} />
