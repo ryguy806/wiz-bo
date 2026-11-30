@@ -42,3 +42,12 @@ export type ClientToServerEvents = {
     joinRoom: (roomId: string, playerName: string) => void
     leaveRoom: () => void
 }
+
+export type CenterAreaProps = {
+    buildingPiles: Card[][]
+    handleBuildingClick: (i: number) => void
+    isComputerTurn: boolean
+    selectedCard: Card | undefined
+    color: string
+    drawPile: Card[]   
+}

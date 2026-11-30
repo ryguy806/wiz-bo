@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react"
 import type { Card, CardSource, GameState, Player } from "../../helpers/types"
-import { getSourceCard, isDrawing, validatePlay } from "../../helpers/gameStateHelper"
-import Deck from "../Deck/Deck"
-import BuildingPiles from "../Deck/BuildingPiles"
+import { getSourceCard, isDrawing } from "../../helpers/gameStateHelper"
 import {
     DndContext,
     DragOverlay,
@@ -19,6 +17,9 @@ import EdgeSeat from "./EdgeSeat"
 import { DEFAULT_COLORS } from "../MagicEffects/MagicWand"
 import GameWin from "./GameWin"
 import PlayerArea from "../Players/PlayerArea"
+import MobileCenterArea from "./MobileCenterArea"
+import DesktopCenterArea from "./DesktopCenterArea"
+import { useMediaQuery } from "../../hooks/useMediaQuery"
 
 type GameBoardProps = {
     gameState: GameState
@@ -33,6 +34,8 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onNewGame}: GameBoardProps
     const [selected, setSelected] = useState<CardSource | null>(null)
     const [draggingCard, setDraggingCard] = useState<Card | null>(null)
     const [color, setColor] = useState(DEFAULT_COLORS[currentPlayer])
+
+    const isMobile = useMediaQuery("(min-width: 1024px)")
 
     const sensors = useSensors(useSensor(PointerSensor, {activationConstraint: {distance: 8}}))
 
@@ -132,31 +135,14 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onNewGame}: GameBoardProps
                 {seats.right ? <EdgeSeat player={seats.right} side="top" isTurn={seats.right.id === active.id} color={color} /> : <div />}
             </div>
 
-            <div className="flex justify-center items-center gap-4">
-                <section className="flex flex-wrap content-center items-start justify-center gap-5">
-                    <div className="flex flex-col items-center gap-1 pr-10">
-                        <Deck name="Draw Pile" deck={drawPile} faceUp={false} />
-                        <span className="text-xs text-white/70">Draw Pile</span>
-                    </div>
-                    <div className="flex flex-wrap items-start justify-center gap-12">
-                        {buildingPiles.map((pile, i) => (
-                            <BuildingPiles
-                                key={i}
-                                name={`Build ${i + 1}`}
-                                dropId={`build-${i}`}
-                                cards={pile}
-                                onClick={() => handleBuildingClick(i)}
-                                highlight={!isComputerTurn && !!selectedCard && validatePlay(selectedCard, pile)}
-                                color={color}
-                            />
-                        ))}
-                    </div>
-                </section>
-
-                
+            <div className="flex min-h-0 items-center justify-center">
+                {
+                    !isMobile ? (<MobileCenterArea drawPile={drawPile} buildingPiles={buildingPiles} color={color} handleBuildingClick={handleBuildingClick} isComputerTurn={isComputerTurn} selectedCard={selectedCard} />) : 
+                    (<DesktopCenterArea  drawPile={drawPile} buildingPiles={buildingPiles} color={color} handleBuildingClick={handleBuildingClick} isComputerTurn={isComputerTurn} selectedCard={selectedCard} />)
+                }
             </div>
 
-            <section className={`flex flex-col w-full h-full min-h-0 overflow-hidden lg:h-auto lg:overflow-visible lg:scale-100 lg:mb-0 items-center gap-1 rounded-lg bg-black/30 p-1 ${!isComputerTurn ? "ring-4 ring-[color:var(--player-color)]" : ""}`} style={{"--player-color": color} as React.CSSProperties}>
+            <section className={`flex flex-col w-full h-full min-h-0 overflow-hidden lg:h-auto lg:overflow-visible lg:scale-70 lg:-mb-10 items-center gap-1 rounded-lg bg-black/30 p-1 ${!isComputerTurn ? "ring-4 ring-[color:var(--player-color)]" : ""}`} style={{"--player-color": color} as React.CSSProperties}>
                 <PlayerArea 
                     active={active} 
                     me={me}
