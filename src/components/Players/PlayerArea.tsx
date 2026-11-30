@@ -32,15 +32,15 @@ const PlayerArea = ({active, me, isComputerTurn, instruction, winner, color, sel
     return (
           <div className="relative flex flex-col h-[33dvh] overflow-hidden pt-1 lg:h-auto lg:overflow-visible lg:flex-row lg:pt-5">
             {/* Mobile: compact one-line header. lg+: absolute side label as before. */}
-            <div className="flex shrink-0 items-baseline justify-center gap-2 px-2 text-center lg:absolute lg:block lg:px-0 lg:text-left lg:-left-55 lg:top-1/5">
+            <div className="flex flex-col items-center shrink-0 items-baseline gap-2 px-2 text-center lg:absolute lg:block lg:px-0 lg:text-left lg:-left-55 lg:top-1/5">
                 <p className="flex justify-center text-base font-semibold wrap-word lg:text-2xl lg:w-50" style={{color: color}}>
                     {active.name}{isComputerTurn && "'s Turn (thinking...)"}
                 </p>
-                {!isComputerTurn && <p className="text-xs lg:text-sm wrap-word lg:w-50">{instruction}</p>}
+                {!isComputerTurn && <p className="text-xs lg:text-sm wrap-word w-full absolute top-6 lg:w-50">{instruction}</p>}
             </div>
             <div className="flex w-full flex-1 min-h-0 flex-col lg:block lg:flex-none">
                 {/* Discard piles + stock */}
-                <div className="flex flex-1 min-h-0 gap-10 flex-row items-center justify-between gap-2 lg:block lg:flex-none">
+                <div className="flex flex-1 min-h-0 gap-4 flex-row items-center justify-between gap-2 lg:block lg:flex-none">
                     <div className="flex flex-1 min-w-0 flex-row items-start justify-center gap-1 [zoom:0.75] lg:[zoom:1] lg:pb-3 lg:flex lg:flex-wrap lg:items-start lg:justify-center lg:gap-8">
                         {me.discardPiles.map((pile, i) => (
                             <div key={i}>
@@ -60,7 +60,7 @@ const PlayerArea = ({active, me, isComputerTurn, instruction, winner, color, sel
                             </div>
                         ))}
                     </div>
-                    <div className="flex shrink-0 flex-col items-center [zoom:0.55] lg:[zoom:1] lg:block lg:flex-none lg:absolute lg:-right-40 lg:top-1/3 lg:scale-150">
+                    <div className="flex shrink-0 flex-col items-center mt-15 [zoom:0.75] lg:[zoom:1] lg:mt-0    lg:block lg:flex-none lg:absolute lg:-right-40 lg:top-1/3 lg:scale-150">
                         <Deck
                             name="Stock"
                             deck={me.stockPile}
@@ -74,7 +74,7 @@ const PlayerArea = ({active, me, isComputerTurn, instruction, winner, color, sel
                     </div>
                 </div>
                 {/* Hand */}
-                <div className="shrink-0 [zoom:0.6] lg:[zoom:1]">
+                <div className="shrink-0 [zoom:0.8] lg:[zoom:1]">
                     <Hand
                         faceUp={true}
                         cards={me.hand}

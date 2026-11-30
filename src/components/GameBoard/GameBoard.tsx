@@ -138,7 +138,7 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onNewGame}: GameBoardProps
                         <Deck name="Draw Pile" deck={drawPile} faceUp={false} />
                         <span className="text-xs text-white/70">Draw Pile</span>
                     </div>
-                    {/* <div className="flex flex-wrap items-start justify-center gap-12">
+                    <div className="flex flex-wrap items-start justify-center gap-12">
                         {buildingPiles.map((pile, i) => (
                             <BuildingPiles
                                 key={i}
@@ -150,7 +150,7 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onNewGame}: GameBoardProps
                                 color={color}
                             />
                         ))}
-                    </div> */}
+                    </div>
                 </section>
 
                 
