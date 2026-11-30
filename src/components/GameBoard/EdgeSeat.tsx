@@ -1,4 +1,5 @@
 import type { Player } from "../../helpers/types"
+import { useMediaQuery } from "../../hooks/useMediaQuery"
 import Deck from "../Deck/Deck"
 
 type Side = "top" | "left" | "right"
@@ -18,6 +19,8 @@ type EdgeSeatProps = {
 
 const EdgeSeat = ({player, side, isTurn, color}: EdgeSeatProps) => {
     const vertical = side !== "top"
+
+    const isMobile = useMediaQuery("(min-width: 1024px)")
 
     const wrapperStyle: React.CSSProperties = vertical
         ? {containerType: "size", width: SEAT_THICKNESS, height: "100%"}
@@ -46,7 +49,7 @@ const EdgeSeat = ({player, side, isTurn, color}: EdgeSeatProps) => {
                         <Deck name="Stock" deck={player.stockPile} faceUp={true} draggable={false} />
                         <p>Stock</p>
                     </div>
-                    {player.discardPiles.map((pile, i) => (
+                    {(isTurn && isMobile) && player.discardPiles.map((pile, i) => (
                         <Deck key={i} name={`Discard ${i + 1}`} deck={pile} faceUp={true} draggable={false} />
                     ))}  
                 </div>
