@@ -124,7 +124,20 @@ export const getComputerMove = (state: GameState): ComputerMove => {
         if (wildPlays.length > 0) return toMove(pickBest(wildPlays))
     }
 
-    // 5. Nothing left to play: discard (ends the turn), or pass if there's nothing in hand
+    // 5. Nothing left to draw. Play the least harmful legal card
+    const nothingToDraw = state.drawPile.length === 0 && state.completedPile.length === 0
+    if (nothingToDraw && options.length > 0) {
+        const forced = [...options].sort(
+            (a, b) =>
+                Number(helpsOpponent(a)) - Number(helpsOpponent(b)) || // avoid handing over a stock card
+                Number(isWild(a.card)) - Number(isWild(b.card)) || // spend numbers before Wiz-Bos
+                Number(b.source.from === "discard") - Number(a.source.from === "discard") || // free up discard piles
+                a.buildingIndex - b.buildingIndex
+        )[0]
+        return toMove(forced)
+    }
+
+    // 6. Nothing left to play: discard (ends the turn), or pass if there's nothing in hand
     if (player.hand.length === 0) return { type: "pass" }
     return chooseDiscard(state, player, stockValue)
 }

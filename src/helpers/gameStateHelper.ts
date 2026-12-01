@@ -234,7 +234,9 @@ export const playCard = (state: GameState, source: CardSource, buildingIndex: nu
 
 // Moves play to the next player, who draws back up to 5 cards
 const advanceTurn = (state: GameState): GameState =>
-    queueRefill({ ...state, currentPlayer: (state.currentPlayer + 1) % state.players.length })
+    resolveStalemate(
+        queueRefill({ ...state, currentPlayer: (state.currentPlayer + 1) % state.players.length })
+    )
 
 // Discarding a card from the hand ends the turn
 export const discardCard = (state: GameState, cardId: string, discardIndex: number): GameState => {
@@ -263,3 +265,32 @@ export const canPassTurn = (state: GameState): boolean => {
 }
 
 export const passTurn = (state: GameState): GameState => (canPassTurn(state) ? advanceTurn(state) : state)
+
+// Can this player make any legal play right now?
+export const canPlayerPlay = (state: GameState, player: Player): boolean => {
+    const sources: CardSource[] = [
+        { from: "stock" },
+        ...player.hand.map((c): CardSource => ({ from: "hand", cardId: c.id })),
+        ...player.discardPiles.map((_, pile): CardSource => ({ from: "discard", pile })),
+    ]
+    return sources.some((source) => {
+        const card = getSourceCard(player, source)
+        return !!card && state.buildingPiles.some((pile) => validatePlay(card, pile))
+    })
+}
+
+// Nobody can play and nothing is left to draw, so the game can never progress
+export const isStalemate = (state: GameState): boolean =>
+    state.gameStarted &&
+    !state.winner &&
+    state.drawPile.length === 0 &&
+    state.completedPile.length === 0 &&
+    state.players.every((p) => !canPlayerPlay(state, p))
+
+// Ends a stalemate: fewest stock cards remaining wins; ties are shared
+export const resolveStalemate = (state: GameState): GameState => {
+    if (!isStalemate(state)) return state
+    const fewest = Math.min(...state.players.map((p) => p.stockPile.length))
+    const winners = state.players.filter((p) => p.stockPile.length === fewest)
+    return { ...state, winner: winners.map((p) => p.name).join(" & ") }
+}

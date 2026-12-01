@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import type { Card, CardSource, GameState, Player } from "../../helpers/types"
-import { getSourceCard, isDrawing } from "../../helpers/gameStateHelper"
+import { canPassTurn, getSourceCard, isDrawing } from "../../helpers/gameStateHelper"
 import {
     DndContext,
     DragOverlay,
@@ -29,7 +29,7 @@ type GameBoardProps = {
     onNewGame: () => void
 }
 
-const GameBoard = ({gameState, onPlayCard, onDiscard, onNewGame}: GameBoardProps) => {
+const GameBoard = ({gameState, onPlayCard, onDiscard, onPassTurn, onNewGame}: GameBoardProps) => {
     const {players, currentPlayer, drawPile, buildingPiles, winner} = gameState
     const [selected, setSelected] = useState<CardSource | null>(null)
     const [draggingCard, setDraggingCard] = useState<Card | null>(null)
@@ -154,6 +154,16 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onNewGame}: GameBoardProps
                     onDiscard={onDiscard}
                 />
             </section>
+
+            {!isComputerTurn && canPassTurn(gameState) && (
+                <button
+                    type="button"
+                    onClick={() => { setSelected(null); onPassTurn() }}
+                    className="rounded bg-yellow-500 px-4 py-2 font-semibold text-black hover:bg-yellow-400"
+                >
+                    No cards left in hand: Pass Turn
+                </button>
+            )}
 
             {winner && (
                 <GameWin winner={winner} onNewGame={onNewGame} />
