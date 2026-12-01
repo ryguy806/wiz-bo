@@ -130,9 +130,9 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onPassTurn, onNewGame}: Ga
 
             {/* Top edge */}
             <div className="flex justify-center">
-                {seats.left ? <EdgeSeat player={seats.left} side="top" isTurn={seats.left.id === active.id} color={color} /> : <div />}
-                {seats.top && <EdgeSeat player={seats.top} side="top" isTurn={seats.top.id === active.id} color={color} />}
-                {seats.right ? <EdgeSeat player={seats.right} side="top" isTurn={seats.right.id === active.id} color={color} /> : <div />}
+                {seats.left ? <EdgeSeat player={seats.left} side="top" seatCount={opponents.length} isTurn={seats.left.id === active.id} color={color} /> : <div />}
+                {seats.top && <EdgeSeat player={seats.top} side="top" seatCount={opponents.length} isTurn={seats.top.id === active.id} color={color} />}
+                {seats.right ? <EdgeSeat player={seats.right} side="top" seatCount={opponents.length} isTurn={seats.right.id === active.id} color={color} /> : <div />}
             </div>
 
             <div className="flex min-h-0 items-center justify-center">
