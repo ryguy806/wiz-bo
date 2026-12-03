@@ -20,9 +20,9 @@ const Menu = ({onNewGame}: MenuProps) => {
                         <button
                             type="button"
                             onClick={onNewGame}
-                            className="rounded bg-white/20 px-3 py-1 hover:bg-blue-500/30 w-full"
+                            className="rounded bg-white text-black px-3 py-1 hover:bg-blue-500/30 w-full"
                         >
-                            New game
+                            New Game
                         </button>
                     </>
                 }

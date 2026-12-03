@@ -124,7 +124,7 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onPassTurn, onNewGame}: Ga
         >
         {/* Fixed to the viewport so nothing ever scrolls */}
         <div className="relative grid h-dvh grid-rows-[auto_minmax(0,1fr)_33dvh] lg:grid-rows-[auto_minmax(0,1fr)_auto] gap-2 overflow-hidden p-2 text-white">
-            <header className="absolute top-3 right-3 z-10">
+            <header className={`absolute ${!isMobile ? "top-3/8" : "top-3"} right-3 z-10`}>
                 <Menu onNewGame={onNewGame}/>
             </header>
 
