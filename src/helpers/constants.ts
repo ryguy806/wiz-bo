@@ -39,3 +39,10 @@ export const STAGGER = 0.1; // seconds of lag between adjacent letters
 
 export const DEFAULT_COLORS = ["#ffc31f", "#cb0909", "#0ae93e", "#1e98f6"]
 export const MAX_PARTICLES = 360
+
+export const range = (from: number, to: number) => Array.from({length: Math.max(to - from + 1, 0)}, (_, i) => from + i)
+
+export const HAND_SIZE = 5
+export const BUILDING_PILE_COUNT = 4
+export const DISCARD_PILE_COUNT = 4
+export const MIN_PLAYERS = 2

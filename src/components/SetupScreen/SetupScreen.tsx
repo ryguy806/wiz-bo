@@ -1,14 +1,13 @@
 import { useState, type SubmitEvent } from "react"
-import { MIN_PLAYERS } from "../../helpers/gameStateHelper"
+import { MIN_PLAYERS } from "../../helpers/constants"
 import Title from "../Layout/Title"
 import RunicBorder from "../Layout/RuneBorder"
 import Background from "../Layout/Background"
+import { range } from "../../helpers/constants"
 
 type SetupScreenProps = {
     onStart: (playerNames: string[], computerCount: number) => void
 }
-
-const range = (from: number, to: number) => Array.from({length: Math.max(to - from + 1, 0)}, (_, i) => from + i)
 
 const SetupScreen = ({onStart}: SetupScreenProps) => {
     const [names, setNames] = useState<string[]>(["Player 1"])
