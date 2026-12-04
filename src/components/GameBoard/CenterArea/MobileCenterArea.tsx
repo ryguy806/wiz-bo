@@ -1,7 +1,7 @@
-import { validatePlay } from "../../helpers/gameStateHelper"
-import type { CenterAreaProps } from "../../helpers/types"
-import BuildingPiles from "../Deck/BuildingPiles"
-import Deck from "../Deck/Deck"
+import { validatePlay } from "../../../helpers/gameStateHelper"
+import type { CenterAreaProps } from "../../../helpers/types"
+import BuildingPiles from "../../Deck/BuildingPiles"
+import Deck from "../../Deck/Deck"
 
 const MobileCenterArea = ({buildingPiles, handleBuildingClick, isComputerTurn, selectedCard, color, drawPile}: CenterAreaProps) => {
 

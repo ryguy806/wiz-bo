@@ -17,8 +17,8 @@ import EdgeSeat from "./EdgeSeat"
 import { DEFAULT_COLORS } from "../MagicEffects/MagicWand"
 import GameWin from "./GameWin"
 import PlayerArea from "../Players/PlayerArea"
-import MobileCenterArea from "./MobileCenterArea"
-import DesktopCenterArea from "./DesktopCenterArea"
+import MobileCenterArea from "./CenterArea/MobileCenterArea"
+import DesktopCenterArea from "./CenterArea/DesktopCenterArea"
 import { useMediaQuery } from "../../hooks/useMediaQuery"
 
 type GameBoardProps = {

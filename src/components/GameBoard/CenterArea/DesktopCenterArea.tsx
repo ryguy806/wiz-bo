@@ -1,7 +1,7 @@
-import { validatePlay } from "../../helpers/gameStateHelper"
-import BuildingPiles from "../Deck/BuildingPiles"
-import Deck from "../Deck/Deck"
-import type { CenterAreaProps } from "../../helpers/types"
+import { validatePlay } from "../../../helpers/gameStateHelper"
+import BuildingPiles from "../../Deck/BuildingPiles"
+import Deck from "../../Deck/Deck"
+import type { CenterAreaProps } from "../../../helpers/types"
 
 const DesktopCenterArea = ({buildingPiles, color, drawPile, handleBuildingClick, isComputerTurn, selectedCard}:CenterAreaProps) => {
     return (
