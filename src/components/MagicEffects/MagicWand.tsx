@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
 import * as THREE from 'three'
+import { DEFAULT_COLORS, MAX_PARTICLES } from "../../helpers/constants"
 
 type MagicWandProps = {
     size?: number
@@ -13,10 +14,7 @@ type MagicWandProps = {
     className?: string
 }
 
-export const DEFAULT_COLORS = ["#ffc31f", "#cb0909", "#0ae93e", "#1e98f6"]
-const MAX_PARTICLES = 360
-
-const VERT = `
+const vertexShader = `
   attribute float aSize;
   attribute float aAlpha;
   attribute float aRot;
@@ -34,7 +32,7 @@ const VERT = `
   }
 `;
 
-const FRAG = `
+const fragmentShader = `
   uniform sampler2D uMap;
   varying float vAlpha;
   varying float vRot;
@@ -212,8 +210,8 @@ const MagicWand = ({
 
         const material = new THREE.ShaderMaterial({
             uniforms: {uMap: {value: sparkleTexture}, uPR: {value: pixelRatio}},
-            vertexShader: VERT,
-            fragmentShader: FRAG,
+            vertexShader,
+            fragmentShader,
             transparent: true,
             depthWrite: false,
             blending: THREE.AdditiveBlending

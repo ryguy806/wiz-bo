@@ -1,5 +1,4 @@
-const DURATION = 3.0; // seconds, keep in sync with the config
-const STAGGER = 0.1; // seconds of lag between adjacent letters
+import { DURATION, STAGGER } from "../../helpers/constants";
 
 type TitleTextProps = { className?: string, text: string }
 

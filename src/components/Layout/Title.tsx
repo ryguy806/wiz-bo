@@ -1,12 +1,11 @@
 import MagicWand from '../MagicEffects/MagicWand'
 import TitleText from './TitleText'
 import {useWandSize} from '../../hooks/useWandSize'
+import { COLORS } from '../../helpers/constants'
 
 type TitleProps = {
     title: string
 }
-
-const COLORS = ["#ff3d81", "#ffd60a", "#00e5ff", "#7Cff4d"]
 
 const Title = ({title}: TitleProps) => {
 

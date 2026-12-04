@@ -1,9 +1,7 @@
+import { MAX_VISIBLE, PEEK } from "../../helpers/constants"
 import type { Card, CardSource, Player } from "../../helpers/types"
 import CardItem from "../Card/CardItem"
 import Deck from "./Deck"
-
-const PEEK = 24   // px of each buried card that stays visible
-const MAX_VISIBLE = 3
 
 type DiscardPileProps = {
     active: Player

@@ -1,25 +1,7 @@
 import magicBubble from "../../assets/images/magic-bubble.png"
 import type { Card } from "../../helpers/types"
 import { getTextIcon } from "../../helpers/gameStateHelper"
-
-const L = 20, C = 50, R = 80
-const SIDE_ROWS = [10, 36, 64, 90]
-
-const PIP_LAYOUTS: Record<number, [number, number][]> = {
-    1: [[C, 50]],
-    2: [[C, 10], [C, 90]],
-    3: [[C, 10], [C, 50], [C, 90]],
-    4: [[L, 10], [R, 10], [L, 90], [R, 90]],
-    5: [[L, 10], [R, 10], [C, 50], [L, 90], [R, 90]],
-    6: [[L, 10], [R, 10], [L, 50], [R, 50], [L, 90], [R, 90]],
-    7: [[L, 10], [R, 10], [C, 30], [L, 50], [R, 50], [L, 90], [R, 90]],
-    8: [[L, 10], [R, 10], [C, 30], [L, 50], [R, 50], [C, 70], [L, 90], [R, 90]],
-    9: [...SIDE_ROWS.flatMap((y): [number, number][] => [[L, y], [R, y]]), [C, 50]],
-    10: [...SIDE_ROWS.flatMap((y): [number, number][] => [[L, y], [R, y]]), [C, 23], [C, 77]],
-    // 11 and 12 don't exist in a standard deck, so these are a 3x4 grid (11 = 12 minus one)
-    11: [[L, 12], [C, 12], [R, 12], [L, 37], [R, 37], [L, 63], [C, 63], [R, 63], [L, 88], [C, 88], [R, 88]],
-    12: [[L, 12], [C, 12], [R, 12], [L, 37], [C, 37], [R, 37], [L, 63], [C, 63], [R, 63], [L, 88], [C, 88], [R, 88]],
-}
+import { PIP_LAYOUTS } from "../../helpers/constants"
 
 const CardFrontItem = ({id, value}: Card) => {
 
