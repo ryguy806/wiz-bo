@@ -1,20 +1,7 @@
-import type { Player } from "../../helpers/types"
+import { MOBILE_SEAT, SEAT_SCALE, SEAT_THICKNESS, SEAT_ROTATION } from "../../helpers/constants"
+import type { Player, Side } from "../../helpers/types"
 import { useMediaQuery } from "../../hooks/useMediaQuery"
 import Deck from "../Deck/Deck"
-
-type Side = "top" | "left" | "right"
-
-// Opponent seats are laid out at normal size, then shrunk and rotated to hug an edge.
-// SEAT_SCALE shrinks the cards; SEAT_THICKNESS is how far the seat reaches in from the edge.
-const SEAT_SCALE = 0.6
-const SEAT_THICKNESS = "9rem"
-const SEAT_ROTATION: Record<Side, number> = {top: 0, left: 90, right: -90}
-
-const MOBILE_SEAT: Record<number, {scale: number, showDiscards: boolean}> = {
-    1: {scale: 0.75, showDiscards: true},   // full width: stock + discards on their turn
-    2: {scale: 0.7,  showDiscards: false},
-    3: {scale: 0.65, showDiscards: false},
-}
 
 type EdgeSeatProps = {
     player: Player

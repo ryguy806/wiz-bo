@@ -51,3 +51,5 @@ export type CenterAreaProps = {
     color: string
     drawPile: Card[]   
 }
+
+export type Side = "top" | "left" | "right"
