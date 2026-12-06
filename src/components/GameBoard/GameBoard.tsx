@@ -14,7 +14,7 @@ import {
 import CardItem from "../Card/CardItem"
 import Menu from "../Layout/Menu"
 import EdgeSeat from "./EdgeSeat"
-import { DEFAULT_COLORS } from "../MagicEffects/MagicWand"
+import { DEFAULT_COLORS } from "../../helpers/constants"
 import GameWin from "./GameWin"
 import PlayerArea from "../Players/PlayerArea"
 import MobileCenterArea from "./CenterArea/MobileCenterArea"
