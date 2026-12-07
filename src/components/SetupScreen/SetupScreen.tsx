@@ -61,7 +61,7 @@ const SetupScreen = ({onStart}: SetupScreenProps) => {
                                 className="rounded border p-2"
                             >
                                 {range(minComputers, maxComputers).map((n) => (
-                                    <option key={n} value={n}>{n}</option>
+                                    <option key={n} className="bg-[#e8d8bd]" value={n}>{n}</option>
                                 ))}
                             </select>
                         </label>

@@ -36,7 +36,7 @@ const PlayerArea = ({active, me, isComputerTurn, instruction, winner, color, sel
                 <p className="flex justify-center text-base font-semibold wrap-word lg:text-2xl lg:w-50" style={{color: color}}>
                     {active.name}{isComputerTurn && "'s Turn (thinking...)"}
                 </p>
-                {!isComputerTurn && <p className="text-xs lg:text-sm wrap-word w-full absolute top-8 pt-4 lg:w-50">{instruction}</p>}
+                {!isComputerTurn && <p className="text-xs lg:text-sm wrap-word text-center w-full absolute top-8 pt-4 lg:w-50">{instruction}</p>}
             </div>
             <div className="flex w-full flex-1 min-h-0 flex-col lg:block lg:flex-none">
                 {/* Discard piles + stock */}
@@ -60,7 +60,7 @@ const PlayerArea = ({active, me, isComputerTurn, instruction, winner, color, sel
                             </div>
                         ))}
                     </div>
-                    <div className="flex shrink-0 flex-col items-center mt-15 [zoom:0.75] lg:[zoom:1] lg:mt-0    lg:block lg:flex-none lg:absolute lg:-right-40 lg:top-1/3 lg:scale-150">
+                    <div className="flex shrink-0 flex-col items-center mt-15 pb-3 [zoom:0.75] lg:[zoom:1] lg:mt-0    lg:block lg:flex-none lg:absolute lg:-right-40 lg:top-1/3 lg:scale-150">
                         <Deck
                             name="Stock"
                             deck={me.stockPile}

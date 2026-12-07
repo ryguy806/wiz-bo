@@ -106,7 +106,7 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onPassTurn, onNewGame}: Ga
         setSelected(null)
     }
 
-    let instruction = "Select a card to play or discard."
+    let instruction = "Select a card from hand or discard pile to play or discard a card from hand."
     if(isDrawing(gameState)) instruction = "Drawing up to 5"
     if (selectedCard) {
         instruction = selected?.from === "hand"

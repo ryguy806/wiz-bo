@@ -17,7 +17,7 @@ const GameWin = ({winner, onNewGame}: GameWinProps) => {
                             onClick={onNewGame}
                             className="rounded bg-emerald-700 px-4 py-2 font-semibold text-white hover:bg-emerald-600"
                         >
-                            Play again
+                            Play Again?
                         </button>
                     </div>
                 </div>
