@@ -44,7 +44,7 @@ const EdgeSeat = ({player, side, seatCount, isTurn, color}: EdgeSeatProps) => {
                     }`}
                     style={innerStyle}
                 >
-                    <div className={`flex justify-center gap-2 ${stacked ? "flex-col items-center" : "items-start"}`}>
+                    <div className={`flex justify-center pt-3 gap-2 ${stacked ? "flex-col items-center" : "items-start"}`}>
                         <div className={`flex flex-col items-center ${isDesktop && !stacked ? "pr-10" : ""}`}>
                             {/* zoom (unlike transform: scale) also resizes the space the card takes up */}
                             <div style={{ zoom: pileSize.stock }}>

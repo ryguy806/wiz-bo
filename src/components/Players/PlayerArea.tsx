@@ -74,7 +74,7 @@ const PlayerArea = ({active, me, isComputerTurn, instruction, winner, color, sel
                     </div>
                 </div>
                 {/* Hand */}
-                <div className="shrink-0 [zoom:0.8] lg:[zoom:1]">
+                <div className="shrink-0 min-h-15 pb-3 [zoom:0.8] lg:[zoom:1]">
                     <Hand
                         faceUp={true}
                         cards={me.hand}
