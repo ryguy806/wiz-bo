@@ -37,7 +37,7 @@ const EdgeSeat = ({player, side, seatCount, isTurn, color}: EdgeSeatProps) => {
     return (
         <div className="relative" style={wrapperStyle}>
             <div className="flex flex-row">
-                <span className={`text-base font-semibold pl-3 ${stacked ? "pb-1" : "pb-3"}`}>{player.name}</span>
+                <span className={`text-sm font-semibold pl-3 ${stacked ? "pb-1" : "pb-3"}`}>{player.name}</span>
                 <div
                     className={`absolute top-1/2 left-1/2 flex flex-col items-center justify-center rounded-lg ${
                         isTurn ? "bg-black/40 ring-4 ring-[color:var(--player-color)]" : "bg-black/20"
@@ -52,7 +52,7 @@ const EdgeSeat = ({player, side, seatCount, isTurn, color}: EdgeSeatProps) => {
                             </div>
                             <p>Stock</p>
                         </div>
-                        <div className="flex items-start justify-center gap-2" style={{ zoom: pileSize.discard }}>
+                        <div className="flex items-start justify-center gap-5 pb-5" style={{ zoom: pileSize.discard }}>
                             {player.discardPiles.map((pile, i) => (
                                 <Deck key={i} name={`Discard ${i + 1}`} deck={pile} faceUp={true} draggable={false} />
                             ))}

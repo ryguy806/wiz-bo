@@ -34,7 +34,7 @@ const Deck = ({draggable = false, name, dropId, deck, faceUp, selected = false, 
                 <div
                     onClick={onClick}
                     style={highlight ? { borderColor: color, color, backgroundColor: `${color}33` } : undefined}
-                    className={`flex size-full items-center justify-center rounded border-2 border-dashed p-1 text-center text-sm
+                    className={`flex size-full items-center justify-center rounded border-2 border-dashed p-1 text-center text-base
                         ${interactive ? "cursor-pointer" : ""}`}
                 >
                     {name}
