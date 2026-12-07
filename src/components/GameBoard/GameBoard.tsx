@@ -142,7 +142,7 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onPassTurn, onNewGame}: Ga
                 }
             </div>
 
-            <section className={`flex flex-col w-full h-full min-h-0 overflow-hidden lg:h-auto lg:overflow-visible lg:scale-70 lg:-mb-10 items-center gap-1 rounded-lg bg-black/30 p-1 ${!isComputerTurn ? "ring-4 ring-[color:var(--player-color)]" : ""}`} style={{"--player-color": color} as React.CSSProperties}>
+            <section className={`flex flex-col w-full h-full min-h-0 overflow-hidden lg:h-auto lg:overflow-visible lg:w-[calc(100%*5/6/0.7)] lg:justify-self-center lg:scale-70 lg:-mb-10 items-center gap-1 rounded-lg bg-black/30 p-1 ${!isComputerTurn ? "ring-4 ring-[color:var(--player-color)]" : ""}`} style={{"--player-color": color} as React.CSSProperties}>
                 <PlayerArea 
                     active={active} 
                     me={me}
