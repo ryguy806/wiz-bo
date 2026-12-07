@@ -36,7 +36,7 @@ const PlayerArea = ({active, me, isComputerTurn, instruction, winner, color, sel
                 <p className="flex justify-center text-base font-semibold wrap-word lg:text-2xl lg:w-50" style={{color: color}}>
                     {active.name}{isComputerTurn && "'s Turn (thinking...)"}
                 </p>
-                {!isComputerTurn && <p className="text-xs lg:text-sm wrap-word w-full absolute top-6 lg:w-50">{instruction}</p>}
+                {!isComputerTurn && <p className="text-xs lg:text-sm wrap-word w-full absolute top-8 pt-4 lg:w-50">{instruction}</p>}
             </div>
             <div className="flex w-full flex-1 min-h-0 flex-col lg:block lg:flex-none">
                 {/* Discard piles + stock */}

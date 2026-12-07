@@ -1,4 +1,4 @@
-import magicBubble from "../../assets/images/magic-bubble.png"
+import magicBubble from "../../../assets/images/magic-bubble.png"
 
 const WizBoCardFront = () => {
     return (

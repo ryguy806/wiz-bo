@@ -1,5 +1,6 @@
 import type { Card, CardSource, GameState, Player } from "./types"
-import { DISCARD_PILE_COUNT, validatePlay } from "./gameStateHelper"
+import {  validatePlay } from "./gameStateHelper"
+import { DISCARD_PILE_COUNT } from "./constants";
 
 /*
  * Computer player logic for Wiz-bo.
