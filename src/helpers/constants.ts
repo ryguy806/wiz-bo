@@ -46,3 +46,10 @@ export const HAND_SIZE = 5
 export const BUILDING_PILE_COUNT = 4
 export const DISCARD_PILE_COUNT = 4
 export const MIN_PLAYERS = 2
+
+// Card size multipliers by number of opponents. Tune these to taste.
+export const PILE_SIZE: Record<number, { stock: number; discard: number }> = {
+    1: { stock: 1.2, discard: 1.2 },
+    2: { stock: 1, discard: 0.9 },
+    3: { stock: 0.85, discard: 0.7 },
+}
