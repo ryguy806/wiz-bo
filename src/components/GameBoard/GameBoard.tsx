@@ -156,13 +156,18 @@ const GameBoard = ({gameState, onPlayCard, onDiscard, onPassTurn, onNewGame}: Ga
             </section>
 
             {!isComputerTurn && canPassTurn(gameState) && (
-                <button
-                    type="button"
-                    onClick={() => { setSelected(null); onPassTurn() }}
-                    className="rounded bg-yellow-500 px-4 py-2 font-semibold text-black hover:bg-yellow-400"
-                >
-                    No cards left in hand: Pass Turn
-                </button>
+                <div className="flex w-1/2 place-self-center gap-2">
+                    <div className="w-3/4 rounded p-1 bg-cyan-900 text-white">
+                        No cards left in hand:
+                        <button
+                            type="button"
+                            onClick={() => { setSelected(null); onPassTurn() }}
+                            className="rounded w-1/2 bg-yellow-500 ml-2 py-2 font-semibold text-black hover:bg-yellow-400"
+                        >
+                            Pass Turn
+                        </button>
+                    </div>
+                </div>
             )}
 
             {winner && (
